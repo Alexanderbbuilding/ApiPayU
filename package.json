@@ -1,0 +1,21 @@
+{
+  "name": "conector-payu",
+  "version": "1.0.0",
+  "description": "API REST para integración con PayU Latam WebCheckout — Arquitectura POC",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "test:signature": "node --input-type=module -e \"import {signCheckout} from './src/core/payu.js'; console.log(signCheckout('REF-001','150000.00','COP'))\"",
+    "test:response": "node --input-type=module -e \"import {signResponse} from './src/core/payu.js'; console.log(signResponse('REF-001','150000.00','COP','4'))\"",
+    "visualize": "node scripts/visualize-checkout.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0"
+  }
+}
